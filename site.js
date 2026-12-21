@@ -1,9 +1,21 @@
-// Live download counts from GitHub releases, and copy-to-clipboard for checksums.
+// After a download starts, bring the "how to open it" steps into view.
+document.addEventListener("click", (ev) => {
+  const dl = ev.target.closest("[data-open-help]");
+  if (dl) setTimeout(() => document.getElementById("open").scrollIntoView({block: "start"}), 400);
+  const b = ev.target.closest(".copy-hash");
+  if (b) {
+    const label = b.textContent;
+    navigator.clipboard.writeText(b.dataset.hash).then(() => (b.textContent = "Copied"), () => (b.textContent = b.dataset.hash));
+    setTimeout(() => (b.textContent = label), 1500);
+  }
+});
+
+// Live download counts from GitHub releases.
 (async () => {
   const spots = [...document.querySelectorAll(".count[data-product]")];
   if (!spots.length) return;
   try {
-    const res = await fetch(`https://api.github.com/repos/${REPO}/releases?per_page=100`, {headers: {Accept: "application/vnd.github+json"}});
+    const res = await fetch(`https://api.github.com/repos/${REPO}/releases?per_page=100`);
     if (!res.ok) return;
     const totals = {};
     for (const rel of await res.json()) {
@@ -14,13 +26,5 @@
       const n = totals[el.dataset.product];
       if (n) el.textContent = `${n.toLocaleString()} download${n === 1 ? "" : "s"}`;
     }
-  } catch (_) { /* counts are a nice-to-have */ }
+  } catch (_) { /* counts are optional */ }
 })();
-
-document.addEventListener("click", async (ev) => {
-  const b = ev.target.closest(".copy-hash");
-  if (!b) return;
-  try { await navigator.clipboard.writeText(b.dataset.hash); b.textContent = "Copied"; }
-  catch (_) { b.textContent = "Select it"; }
-  setTimeout(() => (b.textContent = "Copy"), 1500);
-});

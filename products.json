@@ -33,8 +33,8 @@
             {
               "name": "Bluebell-1.0.pkg",
               "label": "Installer",
-              "size": 340961,
-              "sha256": "601bba046b92bd13a104248debabd3410d9143284c0c264f4dbd1e1c78ab9317"
+              "size": 463924,
+              "sha256": "e62a434e23bb3d514a94bf5b6dcb78cc6b4ac0a0d1c55477cec4ad3f6699c190"
             },
             {
               "name": "Bluebell-1.0-Mac.zip",
@@ -44,7 +44,26 @@
             }
           ]
         }
-      ]
+      ],
+      "installer": {
+        "title": "Bluebell",
+        "installs": [
+          [
+            "Bluebell",
+            "/Applications"
+          ],
+          [
+            "Bluebell cables",
+            "/Library/Audio/Plug-Ins/HAL"
+          ]
+        ],
+        "welcomeNote": "Sound will blip for a second at the end while Core Audio restarts to load the cables.",
+        "after": [
+          "Open Bluebell from Applications.",
+          "Play something. Apps show up as soon as they make sound.",
+          "When macOS asks, allow audio recording so Bluebell can change and record apps."
+        ]
+      }
     },
     {
       "id": "bluewire",
@@ -78,8 +97,8 @@
             {
               "name": "Bluewire-1.1.pkg",
               "label": "Installer",
-              "size": 353759,
-              "sha256": "35a8de603e68b57b9eaa8ebb412cc1b499af7d5bce8b14515249d120eecc2dda"
+              "size": 478361,
+              "sha256": "5cc64ddd855553837c993967a5d04a82a823930a1438230050d2b57c0f998746"
             },
             {
               "name": "Bluewire-1.1-Mac.zip",
@@ -89,7 +108,30 @@
             }
           ]
         }
-      ]
+      ],
+      "installer": {
+        "title": "Bluewire",
+        "installs": [
+          [
+            "Bluewire",
+            "/Applications"
+          ],
+          [
+            "Bluewire AU",
+            "/Library/Audio/Plug-Ins/Components"
+          ],
+          [
+            "Bluewire VST3",
+            "/Library/Audio/Plug-Ins/VST3"
+          ]
+        ],
+        "welcomeNote": "Quit Logic and Live before you continue.",
+        "after": [
+          "Open Bluewire from Applications, choose Local test and press Open relay.",
+          "Or in your DAW: Audio Units → Sebastian Blue → Bluewire, last on the master.",
+          "Streaming needs Node.js 22.12 or newer on this Mac."
+        ]
+      }
     },
     {
       "id": "bluedistort",
@@ -123,8 +165,8 @@
             {
               "name": "Porta-Warp-1.1.pkg",
               "label": "Installer (Porta Warp + Blue Room)",
-              "size": 16067969,
-              "sha256": "fe7299529b05cf87404b149a45b0bd13efcc6a8204a233efe2d69d6b9b7fd194"
+              "size": 16229305,
+              "sha256": "55a25c552bb010e6bbdc9c1bd95007b05d4e6eb8d5b453406d0fa93a3a703028"
             },
             {
               "name": "Porta-Warp-1.1-AU.zip",
@@ -152,7 +194,26 @@
             }
           ]
         }
-      ]
+      ],
+      "installer": {
+        "title": "Porta Warp",
+        "installs": [
+          [
+            "Porta Warp",
+            "/Library/Audio/Plug-Ins/Components"
+          ],
+          [
+            "Blue Room",
+            "/Library/Audio/Plug-Ins/Components"
+          ]
+        ],
+        "welcomeNote": "Quit Logic before you continue.",
+        "after": [
+          "Open Logic.",
+          "Audio FX → Audio Units → Sebastian Blue → Porta Warp or Blue Room.",
+          "Try the Porta Jag preset first."
+        ]
+      }
     },
     {
       "id": "blue-room",
@@ -185,8 +246,8 @@
             {
               "name": "Blue-Room-1.0.pkg",
               "label": "Installer",
-              "size": 7997938,
-              "sha256": "4fa47ccd2a5b1cfde4434e53f500bbd246f2c02c497dcec93aade2eedca42938"
+              "size": 8160776,
+              "sha256": "03c33a1d53da2012fc67f991ca7b420a6c5b741fb5d8d5febb30c82ed9887f69"
             },
             {
               "name": "Blue-Room-1.0-AU.zip",
@@ -196,7 +257,22 @@
             }
           ]
         }
-      ]
+      ],
+      "installer": {
+        "title": "Blue Room",
+        "installs": [
+          [
+            "Blue Room",
+            "/Library/Audio/Plug-Ins/Components"
+          ]
+        ],
+        "welcomeNote": "Quit your DAW before you continue.",
+        "after": [
+          "Open your DAW.",
+          "Audio Units → Sebastian Blue → Blue Room.",
+          "Play something. It answers."
+        ]
+      }
     }
   ]
 }

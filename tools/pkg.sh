@@ -2,6 +2,7 @@
 # pkg.sh <out.pkg> <identifier> <version> <title> <postinstall: coreaudio|au|none> <bundle>=<install dir> ...
 # Builds a macOS installer package. Bundles are never relocated to copies found elsewhere on disk.
 # Unsigned unless SIGN_INSTALLER="Developer ID Installer: …" is set.
+# PKG_RESOURCES=<dir from tools/installer.py> adds the background, welcome and finish screens.
 set -eu
 export COPYFILE_DISABLE=1   # no ._ AppleDouble files in the payload
 out=$1 id=$2 ver=$3 title=$4 post=$5; shift 5
@@ -29,11 +30,19 @@ done
 args=(--root "$root" --component-plist "$work/components.plist" --identifier "$id" --version "$ver" --install-location /)
 [[ -f "$scripts/postinstall" ]] && args+=(--scripts "$scripts")
 pkgbuild $args "$work/component.pkg" >/dev/null
+extra=""
+if [[ -n "${PKG_RESOURCES:-}" ]]; then
+  extra='  <background file="background.tiff" alignment="bottomleft" scaling="none"/>
+  <background-darkAqua file="background-dark.tiff" alignment="bottomleft" scaling="none"/>
+  <welcome file="welcome.html" mime-type="text/html"/>
+  <conclusion file="conclusion.html" mime-type="text/html"/>'
+fi
 cat > "$work/dist.xml" <<XML
 <?xml version="1.0" encoding="utf-8"?>
 <installer-gui-script minSpecVersion="2">
   <title>$title</title>
   <options customize="never" require-scripts="false" hostArchitectures="arm64,x86_64"/>
+$extra
   <domains enable_localSystem="true"/>
   <choices-outline><line choice="default"><line choice="$id"/></line></choices-outline>
   <choice id="default"/>
@@ -42,5 +51,6 @@ cat > "$work/dist.xml" <<XML
 </installer-gui-script>
 XML
 sign=(); [[ -n "${SIGN_INSTALLER:-}" ]] && sign=(--sign "$SIGN_INSTALLER")
-productbuild --distribution "$work/dist.xml" --package-path "$work" $sign "$out" >/dev/null
+res=(); [[ -n "${PKG_RESOURCES:-}" ]] && res=(--resources "$PKG_RESOURCES")
+productbuild --distribution "$work/dist.xml" --package-path "$work" $res $sign "$out" >/dev/null
 echo "built ${out:t} ($(du -h "$out" | cut -f1 | tr -d ' '))"

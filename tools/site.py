@@ -7,6 +7,9 @@
   tools/site.py release <product> <version> <file>[=Label] ... --notes "What changed" [--dry-run]
       Hash the files, create the GitHub release <product>-v<version> with the files and a
       SHA256SUMS, record it in products.json as the newest version, and rebuild the site.
+
+  tools/site.py replace <product> <file> ...
+      Re-upload rebuilt files into the product's current release, refresh sizes and checksums.
       The first file is the main download. Commit and push afterwards to update the page.
 """
 import argparse, datetime, hashlib, html, json, os, subprocess, sys, tempfile
@@ -45,97 +48,107 @@ def date(s):
 
 def asset_row(repo, rel, a):
     return (f'<li><a href="{e(url(repo, rel, a))}">{e(a.get("label") or a["name"])}</a>'
-            f'<span class="meta">{e(a["name"])} · {size(a["size"])}</span></li>')
+            f' <span class="meta">{size(a["size"])}</span></li>')
 
 
-def product_html(repo, p):
+def card_html(repo, p):
+    cur = p["releases"][0]
+    main = cur["assets"][0]
+    pid = e(p["id"])
+    return f"""
+  <article class="card">
+    <img class="icon" src="{e(p["icon"])}" alt="" width="88" height="88">
+    <h2>{e(p["name"])}</h2>
+    <p class="tagline">{e(p["tagline"])}</p>
+    <p class="kind">{e(p["kind"])}</p>
+    <a class="download" href="{e(url(repo, cur, main))}" data-open-help>Download <span>{e(cur["version"])} · {size(main["size"])}</span></a>
+    <p class="card-foot"><a class="more" href="#{pid}">Details</a><span class="count" data-product="{pid}"></span></p>
+  </article>"""
+
+
+def detail_html(repo, p):
     rels = p["releases"]
-    if not rels:
-        return ""
     cur = rels[0]
     main, extras = cur["assets"][0], cur["assets"][1:]
     pid = e(p["id"])
     features = "".join(f"<li>{e(x)}</li>" for x in p["features"])
-    steps = "".join(f"<li>{e(x)}</li>" for x in p["install"])
-    extra = ""
-    if extras:
-        extra = '<ul class="extras">' + "".join(asset_row(repo, cur, a) for a in extras) + "</ul>"
+    others = "".join(asset_row(repo, cur, a) for a in extras)
     older = ""
     if len(rels) > 1:
         items = "".join(
             f'<li><strong>{e(r["version"])}</strong> <span class="meta">{date(r["date"])}</span>'
-            f'<p>{e(r.get("notes", ""))}</p><ul>{"".join(asset_row(repo, r, a) for a in r["assets"])}</ul></li>'
-            for r in rels[1:])
-        older = f'<details class="older"><summary>Older versions</summary><ol>{items}</ol></details>'
-    src = (f'<a href="{e(p["source"])}">{e(p["sourceNote"])}</a>' if p.get("source") else e(p.get("sourceNote", "")))
-    return f'''
-<section class="product" id="{pid}">
-  <div class="intro">
-    <img class="icon" src="{e(p["icon"])}" alt="" width="112" height="112">
-    <div>
-      <h2>{e(p["name"])} <span class="version">{e(cur["version"])}</span></h2>
-      <p class="tagline">{e(p["tagline"])}</p>
-      <p class="kind">{e(p["kind"])} &nbsp;/&nbsp; {e(p["requires"])}</p>
-    </div>
+            f'<ul>{"".join(asset_row(repo, r, a) for a in r["assets"])}</ul></li>' for r in rels[1:])
+        older = f'<details><summary>Older versions</summary><ol class="older">{items}</ol></details>'
+    src = (f'<a href="{e(p["source"])}">GitHub</a>' if p.get("source") else "In the zip")
+    return f"""
+<section class="detail" id="{pid}">
+  <div class="text">
+    <h2><img src="{e(p["icon"])}" alt="" width="40" height="40">{e(p["name"])}</h2>
+    <p class="summary">{e(p["summary"])}</p>
+    <ul class="features">{features}</ul>
+    <p class="requires">{e(p["requires"])}</p>
+    {f'<ul class="others">{others}</ul>' if others else ''}
+    <dl class="facts">
+      <div><dt>Version</dt><dd>{e(cur["version"])}</dd></div>
+      <div><dt>Released</dt><dd>{date(cur["date"])}</dd></div>
+      <div><dt>Source</dt><dd>{src}</dd></div>
+      <div><dt>SHA-256</dt><dd><button class="copy-hash" data-hash="{e(main["sha256"])}" type="button">{e(main["sha256"][:12])}… Copy</button></dd></div>
+    </dl>
+    <p class="notes"><strong>New in {e(cur["version"])}:</strong> {e(cur.get("notes", ""))}
+      <a href="https://github.com/{repo}/releases/tag/{e(cur["tag"])}">Release page</a></p>
+    {older}
   </div>
-  <div class="body">
-    <div class="copy">
-      <p class="summary">{e(p["summary"])}</p>
-      <div class="get">
-        <a class="download" href="{e(url(repo, cur, main))}">Download {e(p["name"])} <span>{size(main["size"])}</span></a>
-        <span class="count" data-tag="{e(cur["tag"])}" data-product="{pid}"></span>
-      </div>
-      {extra}
-      <ul class="features">{features}</ul>
-      <h3>Install</h3>
-      <ol class="steps">{steps}</ol>
-      <dl class="facts">
-        <dt>Released</dt><dd>{date(cur["date"])}</dd>
-        <dt>What's new</dt><dd>{e(cur.get("notes", ""))}</dd>
-        <dt>SHA-256</dt><dd><code title="{e(main["sha256"])}">{e(main["sha256"][:16])}…</code>
-          <button class="copy-hash" data-hash="{e(main["sha256"])}" type="button">Copy</button>
-          <a href="https://github.com/{repo}/releases/download/{e(cur["tag"])}/SHA256SUMS">All checksums</a></dd>
-        <dt>Source</dt><dd>{src}</dd>
-        <dt>Stable link</dt><dd><a href="{pid}/latest/">downloads.sebastian.blue/{pid}/latest</a></dd>
-      </dl>
-      {older}
-    </div>
-    <figure class="shot"><img src="{e(p["shot"])}" alt="{e(p["name"])} on a Mac" loading="lazy"></figure>
-  </div>
-</section>'''
+  <figure><img src="{e(p["shot"])}" alt="{e(p["name"])} running on a Mac" loading="lazy"></figure>
+</section>"""
 
 
-PAGE = '''<!doctype html>
+PAGE = """<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Downloads · Sebastian Blue</title>
 <meta name="description" content="Free Mac audio tools by Sebastian Blue: {names}.">
-<meta name="theme-color" content="#f5f1e7">
+<meta name="theme-color" content="#f5f1e7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f1a28" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="icons/bluebell.png">
 <link rel="stylesheet" href="site.css">
 </head>
 <body>
 <header class="top">
   <a class="mark" href="https://sebastian.blue">Sebastian Blue</a>
-  <nav>{nav}</nav>
+  <nav><a href="#open">How to open</a><a href="https://github.com/{repo}/releases">All releases</a></nav>
 </header>
 <main>
   <div class="hero">
     <h1>Downloads</h1>
-    <p>Mac audio tools for routing, streaming and wrecking sound. Free, with source.</p>
+    <p>Free Mac audio tools for routing, streaming and wrecking sound.</p>
   </div>
-  {products}
-  <section class="help" id="help">
-    <h2>Opening these on a Mac</h2>
-    <p>Everything here is built from source and ad hoc signed, without Apple notarization. The first time, macOS may say it can't check the app.</p>
-    <ol>
-      <li>Unzip the download and right-click <code>Install.command</code> → <strong>Open</strong> → <strong>Open</strong>.</li>
-      <li>If macOS still refuses, open System Settings → Privacy &amp; Security and click <strong>Open Anyway</strong>.</li>
-      <li>To check a download, run <code>shasum -a 256 file.zip</code> in Terminal and compare it with the SHA-256 shown here.</li>
+  <div class="cards">{cards}
+  </div>
+
+  <section class="open" id="open">
+    <p class="eyebrow">Read this before you open it</p>
+    <h2>macOS will block it the first time.<br>Here's how to open it.</h2>
+    <p class="why">These are free tools without Apple's paid notarization, so your Mac asks you to approve them once. It takes 20 seconds.</p>
+    <ol class="big-steps">
+      <li><strong>Open the installer.</strong> When macOS says it can't verify it, click <kbd>Done</kbd>.<span>Not "Move to Trash."</span></li>
+      <li><strong>Open System Settings → Privacy &amp; Security.</strong><a class="settings-button" href="x-apple.systempreferences:com.apple.settings.PrivacySecurity.extension">Open Privacy &amp; Security</a></li>
+      <li><strong>Scroll down and click <kbd>Open Anyway</kbd>.</strong> Then enter your Mac password.<span>The installer starts. You only do this once.</span></li>
     </ol>
-    <p>Every version, with notes and checksums, is on the <a href="https://github.com/{repo}/releases">releases page</a>.</p>
+    <div class="mock" aria-hidden="true">
+      <div class="mock-title">Privacy &amp; Security</div>
+      <div class="mock-label">Security</div>
+      <div class="mock-row"><span>"Bluebell-1.0.pkg" was blocked to protect your Mac.</span><b>Open Anyway</b></div>
+    </div>
+    <p class="older-mac">On macOS 14 or earlier you can instead right-click the installer and choose <strong>Open</strong>.</p>
+  </section>
+
+  {details}
+
+  <section class="verify">
+    <h2>Checking a download</h2>
+    <p>Run <code>shasum -a 256</code> on the file in Terminal and compare it with the SHA-256 above. Every version, with notes and checksums, is on the <a href="https://github.com/{repo}/releases">releases page</a>.</p>
   </section>
 </main>
 <footer><a href="https://sebastian.blue">sebastian.blue</a></footer>
@@ -143,23 +156,24 @@ PAGE = '''<!doctype html>
 <script src="site.js" defer></script>
 </body>
 </html>
-'''
+"""
 
-REDIRECT = '''<!doctype html>
+REDIRECT = """<!doctype html>
 <meta charset="utf-8">
 <title>{name} {version}</title>
 <meta http-equiv="refresh" content="0; url={href}">
 <link rel="canonical" href="{href}">
-<p>Downloading {name} {version}… <a href="{href}">Click here</a> if nothing happens.</p>
-'''
+<p>Downloading {name} {version}… <a href="{href}">Click here</a> if nothing happens.
+Blocked by macOS? <a href="/#open">Here's how to open it.</a></p>
+"""
 
 
 def build(data):
     repo = data["repo"]
     live = [p for p in data["products"] if p["releases"]]
-    nav = "".join(f'<a href="#{e(p["id"])}">{e(p["name"])}</a>' for p in live) + '<a href="#help">Help</a>'
-    page = PAGE.format(names=e(", ".join(p["name"] for p in live)), nav=nav,
-                       products="".join(product_html(repo, p) for p in live),
+    page = PAGE.format(names=e(", ".join(p["name"] for p in live)),
+                       cards="".join(card_html(repo, p) for p in live),
+                       details="".join(detail_html(repo, p) for p in live),
                        repo=e(repo), repo_json=json.dumps(repo))
     with open(os.path.join(ROOT, "index.html"), "w") as f:
         f.write(page)
@@ -170,6 +184,30 @@ def build(data):
         with open(os.path.join(d, "index.html"), "w") as f:
             f.write(REDIRECT.format(name=e(p["name"]), version=e(cur["version"]), href=e(url(repo, cur, cur["assets"][0]))))
     print(f"built index.html with {len(live)} products")
+
+
+def replace(data, args):
+    """Swap files in a product's current release (same version, rebuilt package)."""
+    p = next(x for x in data["products"] if x["id"] == args.product)
+    cur = p["releases"][0]
+    for path in args.files:
+        name = os.path.basename(path)
+        a = next((x for x in cur["assets"] if x["name"] == name), None)
+        if not a:
+            sys.exit(f"{name} is not in {cur['tag']}")
+        a["size"] = os.path.getsize(path)
+        a["sha256"] = hashlib.sha256(open(path, "rb").read()).hexdigest()
+        if not args.dry_run:
+            subprocess.run(["gh", "release", "upload", cur["tag"], path, "--clobber", "--repo", data["repo"]], check=True)
+    sums = os.path.join(tempfile.mkdtemp(), "SHA256SUMS")
+    with open(sums, "w") as f:
+        f.writelines(f"{a['sha256']}  {a['name']}\n" for a in cur["assets"])
+    if not args.dry_run:
+        subprocess.run(["gh", "release", "upload", cur["tag"], sums, "--clobber", "--repo", data["repo"]], check=True)
+        body = cur.get("notes", "") + "\n\n```\n" + open(sums).read() + "```\n"
+        subprocess.run(["gh", "release", "edit", cur["tag"], "--notes", body, "--repo", data["repo"]], check=True)
+    save(data)
+    build(data)
 
 
 def release(data, args):
@@ -206,6 +244,10 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
     sub.add_parser("build")
+    rp = sub.add_parser("replace")
+    rp.add_argument("product")
+    rp.add_argument("files", nargs="+")
+    rp.add_argument("--dry-run", action="store_true")
     r = sub.add_parser("release")
     r.add_argument("product")
     r.add_argument("version")
@@ -217,6 +259,8 @@ def main():
     data = load()
     if args.cmd == "build":
         build(data)
+    elif args.cmd == "replace":
+        replace(data, args)
     else:
         release(data, args)
 
