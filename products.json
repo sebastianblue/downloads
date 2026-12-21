@@ -1,0 +1,100 @@
+{
+  "repo": "sebastianblue/downloads",
+  "products": [
+    {
+      "id": "bluebell",
+      "name": "Bluebell",
+      "tagline": "Wire apps together.",
+      "kind": "Mac app + loopback driver",
+      "requires": "macOS 14.2 or later · Apple silicon & Intel",
+      "icon": "icons/bluebell.png",
+      "shot": "shots/bluebell.png",
+      "summary": "Send any app's sound into any other app. Turn one app down without touching the rest. Record whatever you're hearing.",
+      "features": [
+        "Four virtual cables (Bluebell A, B, C and 16ch). Play into one, record from it anywhere.",
+        "Every app that makes sound gets volume up to 200%, mute and a three-band EQ.",
+        "Send an app to any output or cable, and still hear it yourself if you like.",
+        "Record any app, cable or input to 24-bit WAV."
+      ],
+      "install": [
+        "Open Bluebell-1.0.pkg and click through. It puts Bluebell in Applications and the cables in /Library/Audio/Plug-Ins/HAL, then restarts Core Audio.",
+        "Open Bluebell. Play something; apps show up the moment they make sound.",
+        "Prefer building it yourself? The zip has the source and an Install.command."
+      ],
+      "source": null,
+      "sourceNote": "Source included in the download.",
+      "releases": []
+    },
+    {
+      "id": "bluewire",
+      "name": "Bluewire",
+      "tagline": "Stereo listening for mix reviews.",
+      "kind": "Mac app + AU + VST3",
+      "requires": "macOS 12 or later · Node.js 22.12+ on the sending Mac",
+      "icon": "icons/bluewire.png",
+      "shot": "shots/bluewire.png",
+      "summary": "Stream your DAW's master to a browser link at full resolution, so someone across the world hears exactly what you hear.",
+      "features": [
+        "Put the plug-in last on your master in Logic or Live, or stream any input from the app.",
+        "32-bit float PCM up to 192 kHz, one stereo mix, up to ten listeners.",
+        "Room codes, optional password, links that expire when you close the relay.",
+        "Local test on one Mac, or Online through a temporary Cloudflare tunnel."
+      ],
+      "install": [
+        "Close your DAW. Open Bluewire-1.1.pkg and click through. The app goes to Applications, the AU and VST3 to /Library/Audio/Plug-Ins.",
+        "Open Bluewire, choose Local test and press Open relay.",
+        "Start the stream, copy the link and open it in a browser. The zip installs per-user from source instead."
+      ],
+      "source": null,
+      "sourceNote": "Source included in the download.",
+      "releases": []
+    },
+    {
+      "id": "bluedistort",
+      "name": "Bluedistort",
+      "tagline": "Porta Warp and Brackish II, guitar Audio Units.",
+      "kind": "Audio Units for Logic Pro",
+      "requires": "macOS 11 or later · Apple silicon & Intel",
+      "icon": "icons/porta-warp.png",
+      "shot": "shots/porta-warp.jpg",
+      "summary": "Porta Warp runs a guitar DI through a circuit-level model of a pushed four-track cassette preamp, then tape, bucket-brigade chorus, a gated plate and the Weather. Brackish II turns a clean DI into a bowed string.",
+      "features": [
+        "Tascam 424 preamp, cassette tape with dbx, wow and flutter, CE-1/CE-2 chorus.",
+        "The Weather: a dying battery, snagged tape, half-erased takes and a Lorenz-driven deck.",
+        "Blue Room grains built in, plus 18 level-matched presets.",
+        "Brackish II included: preamp breakup, harmonics, delay and a gated room."
+      ],
+      "install": [
+        "Open Porta-Warp-1.1.pkg and click through. It installs Porta Warp and Blue Room.",
+        "Restart Logic: Audio FX → Audio Units → Sebastian Blue.",
+        "Brackish II comes as a zip with its own Install.command."
+      ],
+      "source": "https://github.com/sebastianblue/bluedistort",
+      "sourceNote": "Source on GitHub.",
+      "releases": []
+    },
+    {
+      "id": "blue-room",
+      "name": "Blue Room",
+      "tagline": "A live splicing partner.",
+      "kind": "Audio Unit",
+      "requires": "macOS 11 or later · Apple silicon & Intel",
+      "icon": "icons/blue-room.png",
+      "shot": "shots/blue-room.jpg",
+      "summary": "It listens, keeps your playing, and plays it back in grains. Music 220A's Blue Room, Live, made into a plug-in for any track.",
+      "features": [
+        "Cuts what you play into note-sized grains and sorts them by pitch.",
+        "Decides to hold, shatter, retrace, echo, answer or lay out.",
+        "Grains wear with every reuse: duller, wobblier, hissier.",
+        "Damage row and six presets from the original: Clean to Gun."
+      ],
+      "install": [
+        "Open Blue-Room-1.0.pkg and click through.",
+        "Restart your DAW: Audio Units → Sebastian Blue → Blue Room."
+      ],
+      "source": "https://github.com/sebastianblue/bluedistort",
+      "sourceNote": "Source on GitHub, alongside Porta Warp.",
+      "releases": []
+    }
+  ]
+}
