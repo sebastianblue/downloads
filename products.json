@@ -23,7 +23,28 @@
       ],
       "source": null,
       "sourceNote": "Source included in the download.",
-      "releases": []
+      "releases": [
+        {
+          "version": "1.0.0",
+          "tag": "bluebell-v1.0.0",
+          "date": "2026-12-20",
+          "notes": "First release. Four loopback cables, per-app volume up to 200%, mute, three-band EQ, output routing and recording.",
+          "assets": [
+            {
+              "name": "Bluebell-1.0.pkg",
+              "label": "Installer",
+              "size": 340961,
+              "sha256": "601bba046b92bd13a104248debabd3410d9143284c0c264f4dbd1e1c78ab9317"
+            },
+            {
+              "name": "Bluebell-1.0-Mac.zip",
+              "label": "Zip with source and Install.command",
+              "size": 555963,
+              "sha256": "dcd1797bd65c1f1e393b60680df17bf6769dfc29c45c1a75f2ee441634c094a6"
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "bluewire",
@@ -47,7 +68,28 @@
       ],
       "source": null,
       "sourceNote": "Source included in the download.",
-      "releases": []
+      "releases": [
+        {
+          "version": "1.1.0",
+          "tag": "bluewire-v1.1.0",
+          "date": "2026-12-20",
+          "notes": "Room codes and the app icon. Mac app, AU and VST3 with a browser receiver.",
+          "assets": [
+            {
+              "name": "Bluewire-1.1.pkg",
+              "label": "Installer",
+              "size": 353759,
+              "sha256": "35a8de603e68b57b9eaa8ebb412cc1b499af7d5bce8b14515249d120eecc2dda"
+            },
+            {
+              "name": "Bluewire-1.1-Mac.zip",
+              "label": "Zip with source and Install.command",
+              "size": 654241,
+              "sha256": "27a345423f2c125b2839dc94f517f7873a61e4bf0d24a5f1b1761cbbcfd943a6"
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "bluedistort",
@@ -71,7 +113,46 @@
       ],
       "source": "https://github.com/sebastianblue/bluedistort",
       "sourceNote": "Source on GitHub.",
-      "releases": []
+      "releases": [
+        {
+          "version": "1.1.0",
+          "tag": "bluedistort-v1.1.0",
+          "date": "2026-12-20",
+          "notes": "Porta Warp 1.1: the Weather layer, Blue Room grains and a standalone Blue Room AU. Brackish II included.",
+          "assets": [
+            {
+              "name": "Porta-Warp-1.1.pkg",
+              "label": "Installer (Porta Warp + Blue Room)",
+              "size": 16067969,
+              "sha256": "fe7299529b05cf87404b149a45b0bd13efcc6a8204a233efe2d69d6b9b7fd194"
+            },
+            {
+              "name": "Porta-Warp-1.1-AU.zip",
+              "label": "Porta Warp + Blue Room zip",
+              "size": 16068746,
+              "sha256": "1fe043e99eb5c69dc91401918064376e5e8b09ab3ad8ff2aac79acb76af08fdd"
+            },
+            {
+              "name": "Brackish-II-AU.zip",
+              "label": "Brackish II for Logic (zip)",
+              "size": 2969339,
+              "sha256": "929fdc850ca4534b3c7b4b62530dd9395e5644a3a0a7af61b29cacb2db5143cd"
+            },
+            {
+              "name": "Porta-Warp-Demo.mp3",
+              "label": "Porta Warp demo, every preset",
+              "size": 2471084,
+              "sha256": "b995f9ef632cb98758182d66ed2c7beaaa917e6246cbdf7ac451ddc9e85eef8e"
+            },
+            {
+              "name": "Brackish-II-Demo.mp3",
+              "label": "Brackish II demo, all 12 presets",
+              "size": 2705917,
+              "sha256": "b0676d2fad3effc0cb87a5a459c99e9e4a40b95d3a5a5707b5ad067450fee100"
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "blue-room",
@@ -94,7 +175,28 @@
       ],
       "source": "https://github.com/sebastianblue/bluedistort",
       "sourceNote": "Source on GitHub, alongside Porta Warp.",
-      "releases": []
+      "releases": [
+        {
+          "version": "1.0.0",
+          "tag": "blue-room-v1.0.0",
+          "date": "2026-12-20",
+          "notes": "First standalone release of the Blue Room grain partner.",
+          "assets": [
+            {
+              "name": "Blue-Room-1.0.pkg",
+              "label": "Installer",
+              "size": 7997938,
+              "sha256": "4fa47ccd2a5b1cfde4434e53f500bbd246f2c02c497dcec93aade2eedca42938"
+            },
+            {
+              "name": "Blue-Room-1.0-AU.zip",
+              "label": "Zip with Install.command",
+              "size": 7995209,
+              "sha256": "b5e337eec93d080ba9a56f12a50def477633c04fd47e00f261b739621db405a1"
+            }
+          ]
+        }
+      ]
     }
   ]
 }
