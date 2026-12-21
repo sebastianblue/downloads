@@ -63,7 +63,8 @@
           "Play something. Apps show up as soon as they make sound.",
           "When macOS asks, allow audio recording so Bluebell can change and record apps."
         ]
-      }
+      },
+      "word": "Patchbay"
     },
     {
       "id": "bluewire",
@@ -131,7 +132,8 @@
           "Or in your DAW: Audio Units → Sebastian Blue → Bluewire, last on the master.",
           "Streaming needs Node.js 22.12 or newer on this Mac."
         ]
-      }
+      },
+      "word": "Broadcaster"
     },
     {
       "id": "bluedistort",
@@ -213,7 +215,8 @@
           "Audio FX → Audio Units → Sebastian Blue → Porta Warp or Blue Room.",
           "Try the Porta Jag preset first."
         ]
-      }
+      },
+      "word": "Wrecker"
     },
     {
       "id": "blue-room",
@@ -272,7 +275,8 @@
           "Audio Units → Sebastian Blue → Blue Room.",
           "Play something. It answers."
         ]
-      }
+      },
+      "word": "Splicer"
     }
   ]
 }

@@ -83,7 +83,7 @@ def detail_html(repo, p):
     return f"""
 <section class="detail" id="{pid}">
   <div class="text">
-    <h2><img src="{e(p["icon"])}" alt="" width="40" height="40">{e(p["name"])}</h2>
+    <h2><img src="{e(p["icon"])}" alt="" width="44" height="44">{e(p["name"])} <small>is a <i>{e(p.get("word", ""))}</i></small></h2>
     <p class="summary">{e(p["summary"])}</p>
     <ul class="features">{features}</ul>
     <p class="requires">{e(p["requires"])}</p>
@@ -109,27 +109,34 @@ PAGE = """<!doctype html>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Downloads · Sebastian Blue</title>
 <meta name="description" content="Free Mac audio tools by Sebastian Blue: {names}.">
-<meta name="theme-color" content="#f5f1e7" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0f1a28" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#ffd000">
 <link rel="icon" href="icons/bluebell.png">
+<link rel="preconnect" href="https://use.typekit.net" crossorigin>
+<link rel="stylesheet" href="https://use.typekit.net/gay0edb.css">
 <link rel="stylesheet" href="site.css">
 </head>
 <body>
-<header class="top">
-  <a class="mark" href="https://sebastian.blue">Sebastian Blue</a>
-  <nav><a href="#open">How to open</a><a href="https://github.com/{repo}/releases">All releases</a></nav>
+<header class="hero">
+  <nav class="top wrap"><a href="#open">How to open</a><a href="https://github.com/{repo}/releases">All releases</a></nav>
+  <a class="sb" href="https://sebastian.blue" aria-label="sebastian.blue">SB</a>
+  <h1>Sebastian Blue<br>Downloads</h1>
+  <p class="sub">Free Mac audio tools &bull; Routing &bull; Streaming &bull; Wrecking</p>
+  <span class="scrawl l" aria-hidden="true">plug-ins<em>(free!)</em></span>
+  <span class="scrawl r" aria-hidden="true">apps too<em>(new!)</em></span>
 </header>
-<main>
-  <div class="hero">
-    <h1>Downloads</h1>
-    <p>Free Mac audio tools for routing, streaming and wrecking sound.</p>
-  </div>
-  <div class="cards">{cards}
-  </div>
 
-  <section class="open" id="open">
+<section class="band navy">
+  <div class="wrap">
+    <p class="squig">~~ take one ~~</p>
+    <div class="cards">{cards}
+    </div>
+  </div>
+</section>
+
+<section class="band rust open" id="open">
+  <div class="wrap">
     <p class="eyebrow">Read this before you open it</p>
-    <h2>macOS will block it the first time.<br>Here's how to open it.</h2>
+    <h2>macOS will block it the first time. Here's how to open it.</h2>
     <p class="why">These are free tools without Apple's paid notarization, so your Mac asks you to approve them once. It takes 20 seconds.</p>
     <ol class="big-steps">
       <li><strong>Open the installer.</strong> When macOS says it can't verify it, click <kbd>Done</kbd>.<span>Not "Move to Trash."</span></li>
@@ -142,16 +149,21 @@ PAGE = """<!doctype html>
       <div class="mock-row"><span>"Bluebell-1.0.pkg" was blocked to protect your Mac.</span><b>Open Anyway</b></div>
     </div>
     <p class="older-mac">On macOS 14 or earlier you can instead right-click the installer and choose <strong>Open</strong>.</p>
-  </section>
+  </div>
+</section>
 
-  {details}
+<section class="band pale">
+  <div class="wrap">{details}
+  </div>
+</section>
 
-  <section class="verify">
+<footer class="band ink">
+  <div class="wrap">
     <h2>Checking a download</h2>
     <p>Run <code>shasum -a 256</code> on the file in Terminal and compare it with the SHA-256 above. Every version, with notes and checksums, is on the <a href="https://github.com/{repo}/releases">releases page</a>.</p>
-  </section>
-</main>
-<footer><a href="https://sebastian.blue">sebastian.blue</a></footer>
+    <p class="home"><a href="https://sebastian.blue">&larr; sebastian.blue</a></p>
+  </div>
+</footer>
 <script>const REPO={repo_json};</script>
 <script src="site.js" defer></script>
 </body>

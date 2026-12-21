@@ -5,22 +5,26 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Downloads · Sebastian Blue</title>
 <meta name="description" content="Free Mac audio tools by Sebastian Blue: Bluebell, Bluewire, Bluedistort, Blue Room.">
-<meta name="theme-color" content="#f5f1e7" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0f1a28" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#ffd000">
 <link rel="icon" href="icons/bluebell.png">
+<link rel="preconnect" href="https://use.typekit.net" crossorigin>
+<link rel="stylesheet" href="https://use.typekit.net/gay0edb.css">
 <link rel="stylesheet" href="site.css">
 </head>
 <body>
-<header class="top">
-  <a class="mark" href="https://sebastian.blue">Sebastian Blue</a>
-  <nav><a href="#open">How to open</a><a href="https://github.com/sebastianblue/downloads/releases">All releases</a></nav>
+<header class="hero">
+  <nav class="top wrap"><a href="#open">How to open</a><a href="https://github.com/sebastianblue/downloads/releases">All releases</a></nav>
+  <a class="sb" href="https://sebastian.blue" aria-label="sebastian.blue">SB</a>
+  <h1>Sebastian Blue<br>Downloads</h1>
+  <p class="sub">Free Mac audio tools &bull; Routing &bull; Streaming &bull; Wrecking</p>
+  <span class="scrawl l" aria-hidden="true">plug-ins<em>(free!)</em></span>
+  <span class="scrawl r" aria-hidden="true">apps too<em>(new!)</em></span>
 </header>
-<main>
-  <div class="hero">
-    <h1>Downloads</h1>
-    <p>Free Mac audio tools for routing, streaming and wrecking sound.</p>
-  </div>
-  <div class="cards">
+
+<section class="band navy">
+  <div class="wrap">
+    <p class="squig">~~ take one ~~</p>
+    <div class="cards">
   <article class="card">
     <img class="icon" src="icons/bluebell.png" alt="" width="88" height="88">
     <h2>Bluebell</h2>
@@ -53,11 +57,14 @@
     <a class="download" href="https://github.com/sebastianblue/downloads/releases/download/blue-room-v1.0.0/Blue-Room-1.0.pkg" data-open-help>Download <span>1.0.0 · 8.2 MB</span></a>
     <p class="card-foot"><a class="more" href="#blue-room">Details</a><span class="count" data-product="blue-room"></span></p>
   </article>
+    </div>
   </div>
+</section>
 
-  <section class="open" id="open">
+<section class="band rust open" id="open">
+  <div class="wrap">
     <p class="eyebrow">Read this before you open it</p>
-    <h2>macOS will block it the first time.<br>Here's how to open it.</h2>
+    <h2>macOS will block it the first time. Here's how to open it.</h2>
     <p class="why">These are free tools without Apple's paid notarization, so your Mac asks you to approve them once. It takes 20 seconds.</p>
     <ol class="big-steps">
       <li><strong>Open the installer.</strong> When macOS says it can't verify it, click <kbd>Done</kbd>.<span>Not "Move to Trash."</span></li>
@@ -70,12 +77,14 @@
       <div class="mock-row"><span>"Bluebell-1.0.pkg" was blocked to protect your Mac.</span><b>Open Anyway</b></div>
     </div>
     <p class="older-mac">On macOS 14 or earlier you can instead right-click the installer and choose <strong>Open</strong>.</p>
-  </section>
+  </div>
+</section>
 
-  
+<section class="band pale">
+  <div class="wrap">
 <section class="detail" id="bluebell">
   <div class="text">
-    <h2><img src="icons/bluebell.png" alt="" width="40" height="40">Bluebell</h2>
+    <h2><img src="icons/bluebell.png" alt="" width="44" height="44">Bluebell <small>is a <i>Patchbay</i></small></h2>
     <p class="summary">Send any app&#x27;s sound into any other app. Turn one app down without touching the rest. Record whatever you&#x27;re hearing.</p>
     <ul class="features"><li>Four virtual cables (Bluebell A, B, C and 16ch). Play into one, record from it anywhere.</li><li>Every app that makes sound gets volume up to 200%, mute and a three-band EQ.</li><li>Send an app to any output or cable, and still hear it yourself if you like.</li><li>Record any app, cable or input to 24-bit WAV.</li></ul>
     <p class="requires">macOS 14.2 or later · Apple silicon &amp; Intel</p>
@@ -94,7 +103,7 @@
 </section>
 <section class="detail" id="bluewire">
   <div class="text">
-    <h2><img src="icons/bluewire.png" alt="" width="40" height="40">Bluewire</h2>
+    <h2><img src="icons/bluewire.png" alt="" width="44" height="44">Bluewire <small>is a <i>Broadcaster</i></small></h2>
     <p class="summary">Stream your DAW&#x27;s master to a browser link at full resolution, so someone across the world hears exactly what you hear.</p>
     <ul class="features"><li>Put the plug-in last on your master in Logic or Live, or stream any input from the app.</li><li>32-bit float PCM up to 192 kHz, one stereo mix, up to ten listeners.</li><li>Room codes, optional password, links that expire when you close the relay.</li><li>Local test on one Mac, or Online through a temporary Cloudflare tunnel.</li></ul>
     <p class="requires">macOS 12 or later · Node.js 22.12+ on the sending Mac</p>
@@ -113,7 +122,7 @@
 </section>
 <section class="detail" id="bluedistort">
   <div class="text">
-    <h2><img src="icons/porta-warp.png" alt="" width="40" height="40">Bluedistort</h2>
+    <h2><img src="icons/porta-warp.png" alt="" width="44" height="44">Bluedistort <small>is a <i>Wrecker</i></small></h2>
     <p class="summary">Porta Warp runs a guitar DI through a circuit-level model of a pushed four-track cassette preamp, then tape, bucket-brigade chorus, a gated plate and the Weather. Brackish II turns a clean DI into a bowed string.</p>
     <ul class="features"><li>Tascam 424 preamp, cassette tape with dbx, wow and flutter, CE-1/CE-2 chorus.</li><li>The Weather: a dying battery, snagged tape, half-erased takes and a Lorenz-driven deck.</li><li>Blue Room grains built in, plus 18 level-matched presets.</li><li>Brackish II included: preamp breakup, harmonics, delay and a gated room.</li></ul>
     <p class="requires">macOS 11 or later · Apple silicon &amp; Intel</p>
@@ -132,7 +141,7 @@
 </section>
 <section class="detail" id="blue-room">
   <div class="text">
-    <h2><img src="icons/blue-room.png" alt="" width="40" height="40">Blue Room</h2>
+    <h2><img src="icons/blue-room.png" alt="" width="44" height="44">Blue Room <small>is a <i>Splicer</i></small></h2>
     <p class="summary">It listens, keeps your playing, and plays it back in grains. Music 220A&#x27;s Blue Room, Live, made into a plug-in for any track.</p>
     <ul class="features"><li>Cuts what you play into note-sized grains and sorts them by pitch.</li><li>Decides to hold, shatter, retrace, echo, answer or lay out.</li><li>Grains wear with every reuse: duller, wobblier, hissier.</li><li>Damage row and six presets from the original: Clean to Gun.</li></ul>
     <p class="requires">macOS 11 or later · Apple silicon &amp; Intel</p>
@@ -149,13 +158,16 @@
   </div>
   <figure><img src="shots/blue-room.jpg" alt="Blue Room running on a Mac" loading="lazy"></figure>
 </section>
+  </div>
+</section>
 
-  <section class="verify">
+<footer class="band ink">
+  <div class="wrap">
     <h2>Checking a download</h2>
     <p>Run <code>shasum -a 256</code> on the file in Terminal and compare it with the SHA-256 above. Every version, with notes and checksums, is on the <a href="https://github.com/sebastianblue/downloads/releases">releases page</a>.</p>
-  </section>
-</main>
-<footer><a href="https://sebastian.blue">sebastian.blue</a></footer>
+    <p class="home"><a href="https://sebastian.blue">&larr; sebastian.blue</a></p>
+  </div>
+</footer>
 <script>const REPO="sebastianblue/downloads";</script>
 <script src="site.js" defer></script>
 </body>
