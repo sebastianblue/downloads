@@ -159,6 +159,44 @@
       "sourceNote": "Source on GitHub.",
       "releases": [
         {
+          "version": "1.1.1",
+          "tag": "bluedistort-v1.1.1",
+          "date": "2026-12-20",
+          "notes": "Fixes clicks and dropouts when monitoring live input at small buffer sizes: Blue Room's reverbs now spread their work across every buffer instead of bursting, and the grain engine no longer allocates memory on the audio thread. Same sound. Brackish II unchanged.",
+          "assets": [
+            {
+              "name": "Porta-Warp-1.1.1.pkg",
+              "label": "Installer (Porta Warp + Blue Room)",
+              "size": 16250805,
+              "sha256": "d2fcf29defafd83e4cec6bb6e6485cbf2cde87e62534941b610285022be990a9"
+            },
+            {
+              "name": "Porta-Warp-1.1.1-AU.zip",
+              "label": "Porta Warp + Blue Room zip",
+              "size": 16089224,
+              "sha256": "ba6582d1d9d9db43704f204c2ee51b276ed7025febc69807538da8ab55cd1592"
+            },
+            {
+              "name": "Brackish-II-AU.zip",
+              "label": "Brackish II for Logic (zip)",
+              "size": 2969339,
+              "sha256": "929fdc850ca4534b3c7b4b62530dd9395e5644a3a0a7af61b29cacb2db5143cd"
+            },
+            {
+              "name": "Porta-Warp-Demo.mp3",
+              "label": "Porta Warp demo, every preset",
+              "size": 2471084,
+              "sha256": "b995f9ef632cb98758182d66ed2c7beaaa917e6246cbdf7ac451ddc9e85eef8e"
+            },
+            {
+              "name": "Brackish-II-Demo.mp3",
+              "label": "Brackish II demo, all 12 presets",
+              "size": 2705917,
+              "sha256": "b0676d2fad3effc0cb87a5a459c99e9e4a40b95d3a5a5707b5ad067450fee100"
+            }
+          ]
+        },
+        {
           "version": "1.1.0",
           "tag": "bluedistort-v1.1.0",
           "date": "2026-12-20",
@@ -240,6 +278,26 @@
       "source": "https://github.com/sebastianblue/bluedistort",
       "sourceNote": "Source on GitHub, alongside Porta Warp.",
       "releases": [
+        {
+          "version": "1.0.1",
+          "tag": "blue-room-v1.0.1",
+          "date": "2026-12-20",
+          "notes": "Fixes clicks and dropouts when monitoring live input at small buffer sizes: the reverbs now spread their work across every buffer instead of bursting, and the grain engine no longer allocates memory on the audio thread. Same sound.",
+          "assets": [
+            {
+              "name": "Blue-Room-1.0.1.pkg",
+              "label": "Installer",
+              "size": 8173408,
+              "sha256": "051d78c4eb360bd1059a5b4ad0fb876f343a6fd46424ca06c06b2ddbc52da836"
+            },
+            {
+              "name": "Blue-Room-1.0.1-AU.zip",
+              "label": "Zip with Install.command",
+              "size": 8007662,
+              "sha256": "78decfa46693a1c47044e74721af252e7e6fdec7be4f597ad749cdf79a8b9b0e"
+            }
+          ]
+        },
         {
           "version": "1.0.0",
           "tag": "blue-room-v1.0.0",
