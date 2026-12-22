@@ -1,6 +1,6 @@
 # downloads.sebastian.blue
 
-Mac audio tools by Sebastian Blue: Bluebell, Bluewire, Bluedistort (Porta Warp, Brackish II) and Blue Room.
+Mac audio tools by Sebastian Blue: Bluebell, Bluewire, Bluedistort (Porta Warp, Brackish II) Blue Room and Buffering II.
 
 The files live in [Releases](https://github.com/sebastianblue/downloads/releases). `products.json` is the source of truth for the page.
 

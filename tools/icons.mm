@@ -82,9 +82,28 @@ static void blueRoom(CGContextRef g){
     for(int i=0;i<3;i++){CGFloat y=gy[i*2]+0;CGContextMoveToPoint(g,gx[i*2]+40,y);CGContextAddLineToPoint(g,gx[i*2]+4,y);CGContextStrokePath(g);}
 }
 
+// Small teal desktop with a partly filled progress bar and a broken signal.
+static void buffering(CGContextRef g){
+    body(g,0x007c7d);
+    auto rect=[&](C c,int x,int y,int w,int h){fill(g,c);CGContextFillRect(g,CGRectMake(x,y,w,h));};
+    rect(ink,199,260,650,464);
+    rect(0xffffff,182,282,650,464);
+    rect(0xc1c1c1,196,282,636,450);
+    rect(0x000085,214,616,586,98);
+    rect(0xffffff,234,640,48,48);
+    rect(0xc1c1c1,718,634,62,62);
+    rect(0x101b1d,222,434,570,154);
+    int levels[]={1,2,4,6,3,2,4,1,0,0,2,4,3,1,0,4,6,2,1};
+    for(int i=0;i<19;i++)for(int j=0;j<levels[i];j++)
+        rect(j==5?0xff6049:0x69fa73,238+i*29,450+j*21,22,15);
+    rect(0x696969,222,318,570,94);
+    rect(0xf8f8f8,231,318,561,85);
+    for(int i=0;i<6;i++)rect(0x0000ae,243+53*i,330,42,62);
+}
+
 int main(int argc,char** argv){@autoreleasepool{
     NSString* out=argc>1?@(argv[1]):@".";
-    struct{const char* name;void(*draw)(CGContextRef);}icons[]={{"bluewire",bluewire},{"bluebell",bluebell},{"porta-warp",portaWarp},{"blue-room",blueRoom}};
+    struct{const char* name;void(*draw)(CGContextRef);}icons[]={{"bluewire",bluewire},{"bluebell",bluebell},{"porta-warp",portaWarp},{"blue-room",blueRoom},{"buffering-ii",buffering}};
     for(auto& ic:icons){
         CGColorSpaceRef cs=CGColorSpaceCreateWithName(kCGColorSpaceSRGB);
         CGContextRef g=CGBitmapContextCreate(nullptr,1024,1024,8,0,cs,kCGImageAlphaPremultipliedLast);

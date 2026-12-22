@@ -69,7 +69,8 @@ def card_html(repo, p):
 def detail_html(repo, p):
     rels = p["releases"]
     cur = rels[0]
-    main, extras = cur["assets"][0], cur["assets"][1:]
+    main = cur["assets"][0]
+    extras = cur["assets"] if p.get("showInstallerInDetails") else cur["assets"][1:]
     pid = e(p["id"])
     features = "".join(f"<li>{e(x)}</li>" for x in p["features"])
     others = "".join(asset_row(repo, cur, a) for a in extras)
@@ -96,7 +97,7 @@ def detail_html(repo, p):
     </dl>
     <p class="notes"><strong>New in {e(cur["version"])}:</strong> {e(cur.get("notes", ""))}
       <a href="https://github.com/{repo}/releases/tag/{e(cur["tag"])}">Release page</a></p>
-    {older}
+{("    " + older) if older else ""}
   </div>
   <figure><img src="{e(p["shot"])}" alt="{e(p["name"])} running on a Mac" loading="lazy"></figure>
 </section>"""

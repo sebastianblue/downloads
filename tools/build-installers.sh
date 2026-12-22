@@ -1,5 +1,5 @@
 #!/bin/zsh
-# Builds the four branded installers into build/dist from the staged bundles in build/.
+# Builds the branded installers into build/dist from the staged bundles in build/.
 set -eu
 cd "${0:A:h:h}/build"
 # ONLY="bluedistort blue-room" builds just those
@@ -9,3 +9,6 @@ mk bluebell    dist/Bluebell-1.0.pkg   blue.sebastian.bluebell.pkg     1.0.0 "Bl
 mk bluewire    dist/Bluewire-1.1.pkg   blue.sebastian.bluewire.pkg     1.1.0 "Bluewire 1.1" au bw/Bluewire/Bluewire.app=/Applications bw/Bluewire/Bluewire.component=$C bw/Bluewire/Bluewire.vst3=/Library/Audio/Plug-Ins/VST3
 mk bluedistort dist/Porta-Warp-1.1.1.pkg com.sebastianblue.portawarp.pkg 1.1.1 "Porta Warp 1.1.1" au "$X/Porta Warp.component=$C" "$X/Blue Room.component=$C"
 mk blue-room   dist/Blue-Room-1.0.1.pkg com.sebastianblue.blueroom.pkg  1.0.1 "Blue Room 1.0.1" au "$X/Blue Room.component=$C"
+if [[ -d buffering-ii || "${ONLY:-}" == "buffering-ii" ]]; then
+  mk buffering-ii dist/Buffering-II-2.1.pkg com.sebastianblue.bufferingii.pkg 2.1.0 "Buffering II 2.1" none "buffering-ii/Buffering II.component=$C" "buffering-ii/Buffering II.vst3=/Library/Audio/Plug-Ins/VST3"
+fi

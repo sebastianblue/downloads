@@ -335,6 +335,77 @@
         ]
       },
       "word": "Splicer"
+    },
+    {
+      "id": "buffering-ii",
+      "name": "Buffering II",
+      "tagline": "Make a good signal break up.",
+      "kind": "Audio Unit + VST3",
+      "requires": "macOS 11 or later · Apple silicon & Intel",
+      "icon": "icons/buffering-ii.png",
+      "shot": "shots/buffering-ii.png",
+      "summary": "Turn a held guitar chord into a frozen video call, or let a vocal flicker in and out like a radio at the edge of town.",
+      "features": [
+        "Seven modes thin out frequencies, scramble phase, drop packets or repeat the last sound that made it through.",
+        "Process left and right independently, switch to mid/side or collapse to mono.",
+        "Freeze a chord and play over it with Master Mix turned down.",
+        "16 presets, from Dial Tone to Silver Bells. The ZIP includes a dry track and a six-second example of each preset."
+      ],
+      "install": [
+        "Quit your DAW and run the installer, or use Install.command in the ZIP for your account only.",
+        "Open your DAW and look for Sebastian Blue → Buffering II."
+      ],
+      "source": null,
+      "sourceNote": "Source included in the ZIP.",
+      "releases": [
+        {
+          "version": "2.1.0",
+          "tag": "buffering-ii-v2.1.0",
+          "date": "2026-12-21",
+          "notes": "Stereo, Joint Stereo and Mono, steeper filters, a spectral gate and two new presets. Choose either the Mac installer or the ZIP for a single user. This build is not notarized by Apple.",
+          "assets": [
+            {
+              "name": "Buffering-II-2.1.pkg",
+              "label": "Mac installer for AU and VST3",
+              "size": 16207507,
+              "sha256": "592eed3fe8b7ea8bf0288bf0b2c0ab33918d1f2b98a10ffb2b3952e19855c68c"
+            },
+            {
+              "name": "Buffering-II-2.1-Mac.zip",
+              "label": "ZIP with source, user installer and lossless demo",
+              "size": 41649573,
+              "sha256": "202ef3a7175073cdee5ade91011cc3cbf519a252a0f8e5b2ecda0f08631b6553"
+            },
+            {
+              "name": "Buffering-II-2.1-Demo.mp3",
+              "label": "Dry guitar and all 16 presets (MP3)",
+              "size": 4082039,
+              "sha256": "2f58832e9039536903a073c5f32d4b4b891f0e87ab59657ab988884c15aa53d2"
+            }
+          ]
+        }
+      ],
+      "word": "Signal Mangler",
+      "installer": {
+        "title": "Buffering II 2.1",
+        "installs": [
+          [
+            "Buffering II Audio Unit",
+            "/Library/Audio/Plug-Ins/Components"
+          ],
+          [
+            "Buffering II VST3",
+            "/Library/Audio/Plug-Ins/VST3"
+          ]
+        ],
+        "welcomeNote": "Quit your DAW. This installs both formats for all users. Choose either this package or the user installer in the ZIP.",
+        "after": [
+          "Reopen your DAW and rescan plug-ins if needed.",
+          "In Logic, choose Audio FX → Audio Units → Sebastian Blue → Buffering II. In Live, search Plug-ins for Buffering II.",
+          "Play a chord and try the Underwater preset."
+        ]
+      },
+      "showInstallerInDetails": true
     }
   ]
 }
