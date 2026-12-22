@@ -406,6 +406,81 @@
         ]
       },
       "showInstallerInDetails": true
+    },
+    {
+      "id": "porta-424",
+      "name": "Porta 424",
+      "tagline": "A cassette four-track, part by part.",
+      "kind": "Mac app + AU + VST3",
+      "requires": "macOS 11 or later · Apple silicon & Intel",
+      "icon": "icons/porta-424.png",
+      "shot": "shots/porta-424.jpg",
+      "summary": "Run a track through a model of a 1990s Portastudio and seven kinds of cassette, or open the app and record on it.",
+      "features": [
+        "Built from the 424's service manual: preamps that fuzz, tape that squashes, and dbx you can leave half on, so the hiss swells whenever the music drops.",
+        "The app is a working four-track. Overdub, bounce, punch in, turn the tape over, then export the mix or all four tracks.",
+        "A second box adds echo, loops, backwards, tape stop, wobble and chewed tape. Switched off, it changes nothing.",
+        "The plug-in opens as a 424 that has been used for years. DEGRADE takes it back to new, or a lot further. 29 presets, and any knob you point at tells you what it does."
+      ],
+      "install": [
+        "Quit your DAW and run the installer, or use Install.command in the ZIP for your account only. If macOS blocks it, allow it in System Settings → Privacy & Security.",
+        "In your DAW, look for Sebastian Blue → Porta 424. To record without one, open Porta 424 from Applications and click a jack."
+      ],
+      "source": null,
+      "sourceNote": "Source included in the ZIP. Not made or approved by TASCAM or TEAC.",
+      "releases": [
+        {
+          "version": "2.0.0",
+          "tag": "porta-424-v2.0.0",
+          "date": "2026-12-22",
+          "notes": "First release: the Mac app, AU and VST3. Seven cassettes, 29 presets and a page that says what to turn. Take either the Mac installer or the ZIP for a single user. This build is not notarized by Apple.",
+          "assets": [
+            {
+              "name": "Porta-424-2.0.pkg",
+              "label": "Mac installer for the app, AU and VST3",
+              "size": 23053719,
+              "sha256": "b9ac94694b6af8025e93193b8ea3da04b6acfb363dcdd9cd1c297f62016e902a"
+            },
+            {
+              "name": "Porta-424-2.0-Mac.zip",
+              "label": "ZIP with source and user installer",
+              "size": 42966513,
+              "sha256": "3ba0daa962e281c874e09f096a6c4a7e1706449eade12ea6455a3eaef74d909f"
+            },
+            {
+              "name": "Porta-424-2.0-Demo.mp3",
+              "label": "Dry, then all 29 presets (MP3)",
+              "size": 9125472,
+              "sha256": "173fc2a889f75180a266d9888f7093ffc4fc3ab856e2426dfc82487b5414805e"
+            }
+          ]
+        }
+      ],
+      "word": "Four-Track",
+      "installer": {
+        "title": "Porta 424 2.0",
+        "installs": [
+          [
+            "Porta 424",
+            "/Applications"
+          ],
+          [
+            "Porta 424 Audio Unit",
+            "/Library/Audio/Plug-Ins/Components"
+          ],
+          [
+            "Porta 424 VST3",
+            "/Library/Audio/Plug-Ins/VST3"
+          ]
+        ],
+        "welcomeNote": "Quit your DAW. This installs the app and both plug-in formats for all users. Choose either this package or the user installer in the ZIP.",
+        "after": [
+          "Reopen your DAW and rescan plug-ins if needed.",
+          "In Logic, choose Audio FX → Audio Units → Sebastian Blue → Porta 424. In Live, search Plug-ins for Porta 424.",
+          "To record without a DAW, open Porta 424 from Applications, click a jack and pick an input."
+        ]
+      },
+      "showInstallerInDetails": true
     }
   ]
 }
