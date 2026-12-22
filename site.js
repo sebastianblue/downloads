@@ -28,3 +28,27 @@ document.addEventListener("click", (ev) => {
     }
   } catch (_) { /* counts are optional */ }
 })();
+
+for (const guide of document.querySelectorAll(".bb-guide")) {
+  const buttons = [...guide.querySelectorAll("button")];
+  function pose(button, x) {
+    const svg = button.querySelector("svg");
+    const frame = svg.getAttribute("viewBox").split(" ");
+    frame[0] = x;
+    svg.setAttribute("viewBox", frame.join(" "));
+  }
+  for (const button of buttons) {
+    const reset = () => pose(button, button.getAttribute("aria-pressed") === "true" ? 722 : 22);
+    reset();
+    button.addEventListener("pointerenter", () => pose(button, 368));
+    button.addEventListener("pointerleave", reset);
+    button.addEventListener("click", () => {
+      for (const b of buttons) {
+        b.setAttribute("aria-pressed", String(b === button));
+        pose(b, b === button ? 722 : 22);
+      }
+      guide.querySelector("p").textContent = button.dataset.tip;
+    });
+  }
+  guide.hidden = false;
+}

@@ -51,13 +51,30 @@ def asset_row(repo, rel, a):
             f' <span class="meta">{size(a["size"])}</span></li>')
 
 
+def bluebell_guide():
+    rows = [
+        ("Record", "Hit Rec beside an app to save a 24-bit WAV in Music → Bluebell.", 24, 327),
+        ("Route", "Send Firefox to Bluebell A. In Logic, choose Bluebell A as your input and arm a stereo track.", 351, 266),
+        ("Listen", "Sending music to another app? Tick Hear to keep listening on your own speakers.", 617, 264),
+        ("Remember", "In Output FX, choose Ask every time to get a small prompt when your Mac switches to these speakers.", 881, 269),
+        ("Shape", "Add a stereo Audio Unit in Output FX. Use the arrows to move it up or down the effects chain.", 1150, 290),
+    ]
+    buttons = ""
+    for i, (label, tip, y, h) in enumerate(rows):
+        buttons += f'<button type="button" aria-pressed="{str(i==1).lower()}" data-tip="{e(tip)}"><svg aria-hidden="true" viewBox="22 {y} 338 {h}"><image href="icons/bb-Creatures.png" width="1086" height="1448"/></svg>{label}</button>'
+    return f'<div class="bb-guide" hidden><div role="group" aria-label="Bluebell tips">{buttons}</div><p aria-live="polite">{e(rows[1][1])}</p></div>'
+
+
 def card_html(repo, p):
     cur = p["releases"][0]
     main = cur["assets"][0]
     pid = e(p["id"])
+    icon = f'<img class="icon" src="{e(p["icon"])}" alt="" width="88" height="88">'
+    if pid == "bluebell":
+        icon = '<svg class="icon bb-cat" aria-hidden="true" viewBox="86 428 800 383"><image href="icons/bb-Brand.png" width="1536" height="1024"/></svg>'
     return f"""
   <article class="card">
-    <img class="icon" src="{e(p["icon"])}" alt="" width="88" height="88">
+    {icon}
     <h2>{e(p["name"])}</h2>
     <p class="tagline">{e(p["tagline"])}</p>
     <p class="kind">{e(p["kind"])}</p>
@@ -99,7 +116,7 @@ def detail_html(repo, p):
       <a href="https://github.com/{repo}/releases/tag/{e(cur["tag"])}">Release page</a></p>
 {("    " + older) if older else ""}
   </div>
-  <figure><img src="{e(p["shot"])}" alt="{e(p["name"])} running on a Mac" loading="lazy"></figure>
+  <figure><img src="{e(p["shot"])}" alt="{e(p["name"])} running on a Mac" loading="lazy">{bluebell_guide() if pid=="bluebell" else ""}</figure>
 </section>"""
 
 
@@ -147,7 +164,7 @@ PAGE = """<!doctype html>
     <div class="mock" aria-hidden="true">
       <div class="mock-title">Privacy &amp; Security</div>
       <div class="mock-label">Security</div>
-      <div class="mock-row"><span>"Bluebell-1.0.pkg" was blocked to protect your Mac.</span><b>Open Anyway</b></div>
+      <div class="mock-row"><span>"Bluebell-1.3.1.pkg" was blocked to protect your Mac.</span><b>Open Anyway</b></div>
     </div>
     <p class="older-mac">On macOS 14 or earlier you can instead right-click the installer and choose <strong>Open</strong>.</p>
   </div>
