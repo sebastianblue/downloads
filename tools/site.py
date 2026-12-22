@@ -104,7 +104,7 @@ def detail_html(repo, p):
     <h2><img src="{e("icons/bluebell-132.png" if pid=="bluebell" else p["icon"])}" alt="" width="44" height="44">{e(p["name"])} <small>is a <i>{e(p.get("word", ""))}</i></small></h2>
     <p class="summary">{e(p["summary"])}</p>
     <ul class="features">{features}</ul>
-    <p class="requires">{e(p["requires"])}</p>
+{'    <p>Got a code? <a href="https://wire.sebastian.blue/">Join a listening room</a> in your browser.</p>'+chr(10) if pid=="bluewire" else ""}    <p class="requires">{e(p["requires"])}</p>
     {f'<ul class="others">{others}</ul>' if others else ''}
     <dl class="facts">
       <div><dt>Version</dt><dd>{e(cur["version"])}</dd></div>

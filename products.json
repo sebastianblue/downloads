@@ -112,24 +112,44 @@
       "name": "Bluewire",
       "tagline": "Stereo listening for mix reviews.",
       "kind": "Mac app + AU + VST3",
-      "requires": "macOS 12 or later · Node.js 22.12+ on the sending Mac",
-      "icon": "icons/bluewire.png",
-      "shot": "shots/bluewire.png",
-      "summary": "Stream your DAW's master to a browser link at full resolution, so someone across the world hears exactly what you hear.",
+      "requires": "Sending Mac · macOS 12 or later · Node.js 22.12+ · cloudflared for online rooms",
+      "icon": "icons/wire-rabbit.png",
+      "shot": "shots/bluewire-1.2.png",
+      "summary": "Send a mix straight from Logic or Live. Your listener can open the link in a browser and check the vocal in mono while you keep working in stereo.",
       "features": [
-        "Put the plug-in last on your master in Logic or Live, or stream any input from the app.",
-        "32-bit float PCM up to 192 kHz, one stereo mix, up to ten listeners.",
-        "Room codes, optional password, links that expire when you close the relay.",
-        "Local test on one Mac, or Online through a temporary Cloudflare tunnel."
+        "Stream an AU, VST3 or stereo input to up to ten listeners in 32-bit float PCM at up to 192 kHz.",
+        "Copy one invite with the direct link and room code when available. Share any password separately.",
+        "Switch sources without changing the link. Close the room to expire it.",
+        "Check either channel in both ears, watch for audio gaps and adjust playback buffering."
       ],
       "install": [
-        "Close your DAW. Open Bluewire-1.1.pkg and click through. The app goes to Applications, the AU and VST3 to /Library/Audio/Plug-Ins.",
-        "Open Bluewire, choose Local test and press Open relay.",
-        "Start the stream, copy the link and open it in a browser. The zip installs per-user from source instead."
+        "Quit Bluewire and your DAW. Open Bluewire-1.2.pkg to install the app in Applications and the AU and VST3 in /Library/Audio/Plug-Ins.",
+        "Choose Local test or Online in Bluewire. Click Check setup, then Open room.",
+        "Put Bluewire last on Stereo Out in Logic or the main bus in Live. Press Start stream in the plug-in. Use Listen to test or Copy invite to share online."
       ],
       "source": null,
       "sourceNote": "Source included in the download.",
       "releases": [
+        {
+          "version": "1.2.0",
+          "tag": "bluewire-v1.2.0",
+          "date": "2026-12-22",
+          "notes": "A headphone rabbit, a setup check and a single invite to copy. Listeners can switch to mono, isolate either channel and spot gaps in playback.",
+          "assets": [
+            {
+              "name": "Bluewire-1.2.pkg",
+              "label": "Installer",
+              "size": 3252120,
+              "sha256": "c92572ec7c152d4025511e97cc39cf64c55751228ff15db3bf3c079f499309f3"
+            },
+            {
+              "name": "Bluewire-1.2-Mac.zip",
+              "label": "Zip with source and Install.command",
+              "size": 4941380,
+              "sha256": "f3909c791cbb127104318f35b7a77fe056454dec6afa82a5f22ade6945aeceba"
+            }
+          ]
+        },
         {
           "version": "1.1.0",
           "tag": "bluewire-v1.1.0",
@@ -169,12 +189,13 @@
         ],
         "welcomeNote": "Quit Logic and Live before you continue.",
         "after": [
-          "Open Bluewire from Applications, choose Local test and press Open relay.",
-          "Or in your DAW: Audio Units → Sebastian Blue → Bluewire, last on the master.",
-          "Streaming needs Node.js 22.12 or newer on this Mac."
+          "Open Bluewire from Applications. Choose Local test or Online and click Check setup.",
+          "Install Node.js 22.12+ and, for online rooms, cloudflared. Click Open room.",
+          "Insert Bluewire last on your master bus and press Start stream in the plug-in."
         ]
       },
-      "word": "Broadcaster"
+      "word": "Broadcaster",
+      "showInstallerInDetails": true
     },
     {
       "id": "bluedistort",
