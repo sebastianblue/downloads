@@ -16,3 +16,5 @@ That hashes the files, creates the GitHub release `bluebell-v1.1.0` with a `SHA2
 - `tools/pkg.sh` builds a macOS installer package from app, plug-in or driver bundles (set `SIGN_INSTALLER` to sign).
 - `tools/icons.mm` draws the app icons; `tools/icns.sh` turns a 1024 px PNG into an `.icns`.
 - `tools/site.py build` regenerates the page after editing product copy in `products.json`.
+
+Bluebell uses the pixel cat master in `icons/bluebell.png`. Regenerate its app icon with `zsh tools/icns.sh icons/bluebell.png icons/bluebell.icns` and copy the result to `Source/AppIcon.icns` before building the Mac app.

@@ -101,7 +101,7 @@ def detail_html(repo, p):
     return f"""
 <section class="detail" id="{pid}">
   <div class="text">
-    <h2><img src="{e(p["icon"])}" alt="" width="44" height="44">{e(p["name"])} <small>is a <i>{e(p.get("word", ""))}</i></small></h2>
+    <h2><img src="{e("icons/bluebell-132.png" if pid=="bluebell" else p["icon"])}" alt="" width="44" height="44">{e(p["name"])} <small>is a <i>{e(p.get("word", ""))}</i></small></h2>
     <p class="summary">{e(p["summary"])}</p>
     <ul class="features">{features}</ul>
     <p class="requires">{e(p["requires"])}</p>
@@ -128,7 +128,7 @@ PAGE = """<!doctype html>
 <title>Downloads · Sebastian Blue</title>
 <meta name="description" content="Free Mac audio tools by Sebastian Blue: {names}.">
 <meta name="theme-color" content="#ffd000">
-<link rel="icon" href="icons/bluebell.png">
+<link rel="icon" href="icons/bluebell-132.png">
 <link rel="preconnect" href="https://use.typekit.net" crossorigin>
 <link rel="stylesheet" href="https://use.typekit.net/gay0edb.css">
 <link rel="stylesheet" href="site.css">
@@ -164,7 +164,7 @@ PAGE = """<!doctype html>
     <div class="mock" aria-hidden="true">
       <div class="mock-title">Privacy &amp; Security</div>
       <div class="mock-label">Security</div>
-      <div class="mock-row"><span>"Bluebell-1.3.1.pkg" was blocked to protect your Mac.</span><b>Open Anyway</b></div>
+      <div class="mock-row"><span>"Bluebell-1.3.2.pkg" was blocked to protect your Mac.</span><b>Open Anyway</b></div>
     </div>
     <p class="older-mac">On macOS 14 or earlier you can instead right-click the installer and choose <strong>Open</strong>.</p>
   </div>

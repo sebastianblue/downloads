@@ -1,5 +1,5 @@
 // Draws the Sebastian Blue app icons at 1024 px: icons <outdir>
-// bluewire, bluebell (ink/blue/paper family) and porta-warp, blue-room (marbled family).
+// bluewire (ink/blue/paper family) and porta-warp, blue-room (marbled family).
 #import <Cocoa/Cocoa.h>
 #include <cmath>
 using C=unsigned;
@@ -38,20 +38,6 @@ static void bluewire(CGContextRef g){
     stroke(g,paper,26);CGContextSetLineCap(g,kCGLineCapRound);
     CGContextMoveToPoint(g,200,250);CGContextAddCurveToPoint(g,380,140,640,330,824,210);CGContextStrokePath(g);
     fill(g,paper);CGContextFillEllipseInRect(g,CGRectMake(800,186,48,48));
-}
-static void bluebell(CGContextRef g){
-    body(g,paper);
-    CGFloat cx=512,cy=590,r=250;
-    // three cables hanging from the flower, drawn first so the petals sit on top
-    stroke(g,ink,24);CGContextSetLineCap(g,kCGLineCapRound);
-    for(int i=-1;i<=1;i++){CGContextMoveToPoint(g,cx,cy);CGContextAddCurveToPoint(g,cx+i*20,360,cx+i*150,300,cx+i*190,190);CGContextStrokePath(g);}
-    for(int i=-1;i<=1;i++){fill(g,ink);CGContextFillEllipseInRect(g,CGRectMake(cx+i*190-26,190-26,52,52));}
-    for(int i=0;i<5;i++){
-        double a=M_PI/2+i*2*M_PI/5;
-        fill(g,i%2?light:blue);
-        CGContextFillEllipseInRect(g,CGRectMake(cx+cos(a)*r*.58-r*.42,cy+sin(a)*r*.58-r*.42,r*.84,r*.84));
-    }
-    fill(g,ink);CGContextFillEllipseInRect(g,CGRectMake(cx-r*.24,cy-r*.24,r*.48,r*.48));
 }
 static void portaWarp(CGContextRef g){
     body(g,cream);
@@ -103,7 +89,7 @@ static void buffering(CGContextRef g){
 
 int main(int argc,char** argv){@autoreleasepool{
     NSString* out=argc>1?@(argv[1]):@".";
-    struct{const char* name;void(*draw)(CGContextRef);}icons[]={{"bluewire",bluewire},{"bluebell",bluebell},{"porta-warp",portaWarp},{"blue-room",blueRoom},{"buffering-ii",buffering}};
+    struct{const char* name;void(*draw)(CGContextRef);}icons[]={{"bluewire",bluewire},{"porta-warp",portaWarp},{"blue-room",blueRoom},{"buffering-ii",buffering}};
     for(auto& ic:icons){
         CGColorSpaceRef cs=CGColorSpaceCreateWithName(kCGColorSpaceSRGB);
         CGContextRef g=CGBitmapContextCreate(nullptr,1024,1024,8,0,cs,kCGImageAlphaPremultipliedLast);

@@ -17,13 +17,33 @@
         "Keep Bluebell in the menu bar or start it at login."
       ],
       "install": [
-        "Open Bluebell-1.3.1.pkg and click through. It puts Bluebell in Applications and the cables in /Library/Audio/Plug-Ins/HAL, then restarts Core Audio.",
+        "Open Bluebell-1.3.2.pkg and click through. It puts Bluebell in Applications and the cables in /Library/Audio/Plug-Ins/HAL, then restarts Core Audio.",
         "Open Bluebell. Play something; apps show up the moment they make sound.",
         "Prefer building it yourself? The zip has the source and an Install.command."
       ],
       "source": null,
       "sourceNote": "Source included in the download.",
       "releases": [
+        {
+          "version": "1.3.2",
+          "tag": "bluebell-v1.3.2",
+          "date": "2026-12-22",
+          "notes": "The red cat from the mixer now lives in your Dock. This update changes the app and installer artwork only. Finish recording before installing because the installer restarts Core Audio.",
+          "assets": [
+            {
+              "name": "Bluebell-1.3.2.pkg",
+              "label": "Installer",
+              "size": 5472772,
+              "sha256": "5ea8b5e0060d2e642b39905020659d6918f06c3df3de5faa39127c50c5c6dfad"
+            },
+            {
+              "name": "Bluebell-1.3.2-Mac.zip",
+              "label": "Mac app, source and Install.command",
+              "size": 9618981,
+              "sha256": "c5d4166823f317e3c820e9af0f55d276e337c53f6b1cbc0654c2dec9c570fbd7"
+            }
+          ]
+        },
         {
           "version": "1.3.1",
           "tag": "bluebell-v1.3.1",
